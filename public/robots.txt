@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+Allow: /explore
+Allow: /explore/map
+Allow: /destinations/
+Allow: /terms
+Allow: /privacy
+
+# Disallow private authenticated workspaces, financial trackers, and auth flows
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /settings
+Disallow: /my-trips
+Disallow: /trips/
+Disallow: /itinerary
+Disallow: /budget
+Disallow: /favorites
+Disallow: /favourites
+Disallow: /journal/create
+Disallow: /journal/gallery
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+
