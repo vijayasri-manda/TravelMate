@@ -6,6 +6,13 @@
 
 It centralizes destination discovery, collaborative trip creation, day-wise itinerary scheduling, multi-currency expense tracking, interactive geospatial route mapping, personal travel journals, private photo galleries, and verified destination reviews inside a single responsive workspace.
 
+### Documentation Index
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Database Schema, RLS & Storage Security](docs/DATABASE_AND_SECURITY.md)
+- [Deployment Guide (Supabase + Vercel + CI)](docs/DEPLOYMENT.md)
+- [Testing & Release Audit](docs/TESTING_AND_AUDIT.md)
+- [Supabase Migrations Index](supabase/README.md)
+
 ---
 
 ## 2. Problem Statement
@@ -50,6 +57,9 @@ Travellers typically scatter trip plans across spreadsheets, notes apps, map boo
 ## 5. System Architecture & Folder Structure
 
 ```text
+.github/workflows/       # GitHub Actions CI (lint, typecheck, test, build)
+docs/                    # Architecture, DB/RLS security, deployment & audit guides
+public/                  # Favicon, robots.txt, sitemap.xml
 src/
 ├── components/
 │   ├── auth/            # ProtectedRoute, PublicOnlyRoute, Auth forms
@@ -80,7 +90,7 @@ src/
 └── utils/               # Financial, date, coordinate, XSS Markdown, telemetry, SEO helpers
 
 supabase/
-├── migrations/          # Version-controlled PostgreSQL migrations (001 through 013)
+├── migrations/          # Version-controlled PostgreSQL migrations (001 through 015)
 └── README.md            # Migration order and schema documentation
 ```
 
