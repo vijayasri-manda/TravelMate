@@ -24,7 +24,7 @@
 
 `vercel.json` is pre-configured for Vite SPA routing (`/(.*) -> /index.html`) and strict HTTP security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
 
-1. Import the GitHub repository in **Vercel** (`Framework Preset: Vite`, `Build Command: npm run build`, `Output Directory: dist`).
+1. Import the GitHub repository in **Vercel** (`vercel.json` at repo root already sets `installCommand: npm --prefix frontend ci`, `buildCommand: npm --prefix frontend run build`, and `outputDirectory: frontend/dist`).
 2. Add client-safe environment variables under **Project Settings -> Environment Variables**:
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY` *(accepts legacy anon JWT or `sb_publishable_...`)*
@@ -35,9 +35,10 @@
 
 ## 3. Continuous Integration (`.github/workflows/ci.yml`)
 
-Every push and pull request to `main` automatically executes:
+Every push and pull request to `main` automatically runs inside `frontend/`:
 1. `npm ci`
 2. `npm run lint`
 3. `npx tsc -b`
 4. `npm test`
 5. `npm run build`
+

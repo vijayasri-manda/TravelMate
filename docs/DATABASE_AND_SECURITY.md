@@ -51,3 +51,4 @@ erDiagram
 ## Migrations Summary
 
 All 15 incremental migrations live in `supabase/migrations/` (`001` through `015`) and are documented in [supabase/README.md](../supabase/README.md).
+

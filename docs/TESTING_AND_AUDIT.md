@@ -8,7 +8,7 @@ Run all unit, Zod schema, component, and route-guard tests locally:
 npm test
 ```
 
-Test files in `src/test/`:
+Test files in `frontend/src/test/`:
 - `App.test.tsx`: App shell, navigation links, theme switcher, mobile drawer, `/explore`, 404 route.
 - `databaseSchemas.test.ts`: Supabase client configuration checks & database Zod validation rules.
 - `authPhase3.test.tsx`: Auth validation, password strength, error mapping, protected routes, profile UI.
@@ -41,3 +41,4 @@ Because live remote database credentials and browser Playwright runners are exte
 5. View Explore Map & Trip Map -> test optional `Locate Me` and nearby attractions.
 6. Create journal draft -> attach photo -> publish -> test public share link in incognito (confirm private trip details are hidden).
 7. Submit/edit/delete a destination review and verify two-user RLS isolation.
+

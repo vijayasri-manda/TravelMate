@@ -59,39 +59,32 @@ Travellers typically scatter trip plans across spreadsheets, notes apps, map boo
 ```text
 .github/workflows/       # GitHub Actions CI (lint, typecheck, test, build)
 docs/                    # Architecture, DB/RLS security, deployment & audit guides
-public/                  # Favicon, robots.txt, sitemap.xml
-src/
-├── components/
-│   ├── auth/            # ProtectedRoute, PublicOnlyRoute, Auth forms
-│   ├── budget/          # BudgetAlert, BudgetProgressBar, BudgetSummaryCards
-│   ├── common/          # ErrorBoundary, ConfirmDialog, EmptyState, ErrorState, ThemeToggle
-│   ├── destinations/    # DestinationCard, filters, search, categories, MapDestinationList
-│   ├── expenses/        # ExpenseForm, ExpenseList, Recharts analytics, ReceiptPreviewModal
-│   ├── gallery/         # PhotoUpload, PhotoCard, PhotoGallery, PhotoLightbox
-│   ├── itinerary/       # ActivityForm, ActivityTimeline, DayCard, ScheduleConflictWarning
-│   ├── journal/         # JournalEditor, JournalPreview, JournalTimeline, JournalCard
-│   ├── layout/          # AppLayout (with Skip Link & SEO sync), Navbar, Footer
-│   ├── maps/            # LeafletMapContainer, ExploreDestinationsMap, TripMap, NearbyAttractions
-│   ├── profile/         # ProfileCard, ProfileForm, AvatarUpload
-│   ├── reviews/         # StarRating, RatingDistribution, ReviewForm, ReviewCard
-│   ├── routes/          # RoutePanel, RouteSummary, PlaceGeocoderInput
-│   ├── trips/           # TripForm, TripCard, TripList, TripMembersPanel
-│   └── ui/              # Reusable Button, Card, Badge, Input primitives
-├── contexts/            # AuthContext, ThemeContext
-├── hooks/               # Domain React Query & state hooks
-├── integrations/
-│   └── supabase/        # Client-safe singleton Supabase browser client
-├── pages/               # Route-level views
-├── routes/              # AppRoutes with React.lazy code splitting & route guards
-├── schemas/             # Zod schemas
-├── services/            # Isolated Supabase / Overpass / Routing API modules
-├── test/                # Vitest unit, schema, component & route tests
-├── types/               # Strict TypeScript domain & Database definitions
-└── utils/               # Financial, date, coordinate, XSS Markdown, telemetry, SEO helpers
-
-supabase/
-├── migrations/          # Version-controlled PostgreSQL migrations (001 through 015)
-└── README.md            # Migration order and schema documentation
+frontend/                # React + Vite + TypeScript client application
+  ├── public/            # Favicon, robots.txt, sitemap.xml
+  ├── src/
+  │   ├── components/    # Modular UI & domain components (auth, budget, maps, journal, trips, etc.)
+  │   ├── contexts/      # AuthContext, ThemeContext
+  │   ├── hooks/         # Domain React Query & state hooks
+  │   ├── integrations/  # Client-safe singleton Supabase browser client
+  │   ├── pages/         # Route-level views
+  │   ├── routes/        # AppRoutes with React.lazy code splitting & route guards
+  │   ├── schemas/       # Zod schemas
+  │   ├── services/      # Isolated Supabase / Overpass / Routing API modules
+  │   ├── test/          # Vitest unit, schema, component & route tests
+  │   ├── types/         # Strict TypeScript domain & Database definitions
+  │   └── utils/         # Financial, date, coordinate, XSS Markdown, telemetry, SEO helpers
+  ├── .env.example       # Client-safe environment variable template
+  ├── .env.test          # Isolated Vitest env overrides
+  ├── index.html
+  ├── package.json
+  └── vite.config.ts
+supabase/                # Backend layer (PostgreSQL schema, RLS, triggers, RPCs, Storage)
+  ├── migrations/        # Version-controlled PostgreSQL migrations (001 through 015)
+  └── README.md          # Migration order and schema documentation
+.gitignore
+package.json             # Root workspace scripts (dev, build, lint, test, db:push)
+README.md
+vercel.json              # Vercel SPA rewrites & security headers (frontend/dist)
 ```
 
 ---
@@ -147,7 +140,7 @@ erDiagram
 
 ## 8. Environment Variables
 
-Copy `.env.example` to `.env` (never commit `.env` to Git):
+Copy `frontend/.env.example` to `frontend/.env` (never commit `.env` to Git):
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
@@ -166,30 +159,30 @@ Copy `.env.example` to `.env` (never commit `.env` to Git):
 
 1. **Install dependencies**:
    ```bash
-   npm install
+   npm --prefix frontend install
    ```
 2. **Apply Supabase SQL Migrations**:
-   Run `supabase/migrations/001` through `013` in numerical order inside the Supabase SQL Editor or via `supabase db push` (see [supabase/README.md](supabase/README.md)).
+   Run `supabase/migrations/001` through `015` in numerical order inside the Supabase SQL Editor or via `npm run db:push` (see [supabase/README.md](supabase/README.md)).
 3. **Configure Supabase Auth Redirects**:
    In Supabase **Authentication -> URL Configuration**, set your production Site URL and add allowed redirect URLs (`/verify-email`, `/reset-password`, `/dashboard`).
-4. **Local Development & Verification Commands**:
+4. **Local Development & Verification Commands** (from repository root):
    ```bash
-   npm run dev      # Start Vite dev server
-   npm run lint     # Run ESLint across the codebase
-   npx tsc -b       # Strict TypeScript build check
-   npm test         # Run Vitest unit, schema, component & route suite
-   npm run build    # Build production bundle into dist/
-   npm run preview  # Preview production build locally
+   npm run dev       # Start Vite dev server (frontend/)
+   npm run lint      # Run ESLint across frontend/
+   npm run typecheck # Strict TypeScript build check
+   npm test          # Run Vitest unit, schema, component & route suite
+   npm run build     # Build production bundle into frontend/dist/
+   npm run preview   # Preview production build locally
    ```
 
-> **Windows Note:** `package.json` maps `rollup` to `@rollup/wasm-node` via `overrides` so Vite and Vitest run cleanly even on Windows environments restricting unsigned `.node` native addons.
+> **Windows Note:** `frontend/package.json` maps `rollup` to `@rollup/wasm-node` via `overrides` so Vite and Vitest run cleanly even on Windows environments restricting unsigned `.node` native addons.
 
 ---
 
 ## 10. Deployment (Vercel + Supabase)
 
-1. Import the repository into **Vercel** (preset: **Vite**, Build Command: `npm run build`, Output Directory: `dist`).
-2. Add the environment variables from `.env.example` into Vercel Project Settings -> Environment Variables (never add `service_role` keys).
+1. Import the repository into **Vercel** (root directory `./`; `vercel.json` sets `installCommand: npm --prefix frontend ci`, `buildCommand: npm --prefix frontend run build`, and `outputDirectory: frontend/dist`).
+2. Add the environment variables from `frontend/.env.example` into Vercel Project Settings -> Environment Variables (never add `service_role` keys).
 3. `vercel.json` is pre-configured with SPA fallback rewrites (`/(.*) -> /index.html`) so direct visits to nested routes such as `/explore`, `/destinations/:id`, and `/journal/:id` resolve properly, along with security response headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
 4. GitHub Actions CI (`.github/workflows/ci.yml`) enforces ESLint, TypeScript (`tsc -b`), Vitest, and Vite production build on every push/PR to `main`.
 
