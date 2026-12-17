@@ -93,7 +93,7 @@ export function ReceiptPreviewModal({
                 <FileText className="h-10 w-10 text-primary" aria-hidden="true" />
                 <p className="text-sm font-medium">PDF Receipt Document</p>
                 <Button asChild size="sm" variant="accent">
-                  <a href={signedUrl} target="_blank" rel="noreferrer">
+                  <a href={signedUrl} target="_blank" rel="noopener noreferrer">
                     Open / Download PDF
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -111,7 +111,7 @@ export function ReceiptPreviewModal({
 
             <div className="flex justify-end gap-2">
               <Button variant="outline" size="sm" asChild>
-                <a href={signedUrl} target="_blank" rel="noreferrer">
+                <a href={signedUrl} target="_blank" rel="noopener noreferrer">
                   Open in New Tab
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>

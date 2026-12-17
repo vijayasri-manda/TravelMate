@@ -273,7 +273,7 @@ export function DestinationDetailsPage() {
                 <a
                   href={osmLink}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                 >
                   {destination.latitude.toFixed(4)}, {destination.longitude.toFixed(4)}

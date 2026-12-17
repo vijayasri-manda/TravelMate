@@ -133,7 +133,7 @@ export function ActivityCard({
                 <a
                   href={osmUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
                 >
                   {activity.latitude?.toFixed(4)}, {activity.longitude?.toFixed(4)}
